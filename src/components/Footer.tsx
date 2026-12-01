@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer" data-theme="dark">
       <div className="wrap">
         <p className="footer__sig" aria-hidden>
           A.R. Doherty
@@ -10,7 +10,8 @@ export function Footer() {
         <div className="footer__row">
           <p className="small">© {new Date().getFullYear()} {site.name}. All artworks and images © the artist.</p>
           <nav className="footer__nav" aria-label="Footer">
-            <a href="#works">Works</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#works">Catalogue</a>
             <a href="#commissions">Commissions</a>
             <a href={site.instagram} target="_blank" rel="noopener noreferrer">
               Instagram

@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Caveat, Fraunces, Manrope } from "next/font/google";
 import { site, works } from "@/content/site";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const serif = Fraunces({ variable: "--font-serif", subsets: ["latin"], axes: ["opsz", "SOFT"], style: ["normal", "italic"], display: "swap" });
+const serif = Fraunces({ variable: "--font-serif", subsets: ["latin"], axes: ["opsz", "SOFT", "WONK"], style: ["normal", "italic"], display: "swap" });
 const sans = Manrope({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
+const hand = Caveat({ variable: "--font-hand", subsets: ["latin"], weight: ["500", "600"], display: "swap" });
 
 const title = "Ayokunle Doherty — Fine Artist";
 const description =
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#f4eee4" };
+export const viewport: Viewport = { themeColor: "#16120e" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -44,7 +46,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${hand.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("js")` }} />
       </head>

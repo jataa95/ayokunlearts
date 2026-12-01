@@ -3,19 +3,28 @@
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "#works", label: "Works" },
+  { href: "#gallery", label: "Gallery" },
+  { href: "#works", label: "Catalogue" },
   { href: "#process", label: "Process" },
   { href: "#studio", label: "Studio" },
   { href: "#commissions", label: "Commissions" },
-  { href: "#faq", label: "FAQ" },
 ];
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [dark, setDark] = useState(true);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const probe = 36;
+      const hit = Array.from(document.querySelectorAll<HTMLElement>("[data-theme=dark]")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= probe && r.bottom >= probe;
+      });
+      setDark(hit);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -30,7 +39,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+    <header className={`header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}${dark && !open ? " on-dark" : ""}`}>
       <div className="wrap header__inner">
         <a href="#top" className="brand" onClick={() => setOpen(false)} aria-label="Ayokunle Doherty, back to top">
           <span className="brand__name">Ayokunle Doherty</span>

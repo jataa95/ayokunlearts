@@ -36,6 +36,8 @@ export type Work = {
   h: number;
   alt: string;
   note?: string;
+  /** short handwritten annotation shown on the gallery wall */
+  hand?: string;
   commissioned?: boolean;
 };
 
@@ -51,6 +53,7 @@ export const works: Work[] = [
     h: 1066,
     alt: "Three fishermen in dugout canoes at dusk, one casting a net, one poling, one hauling a catch, under a violet and orange sky.",
     note: "Built up over eight sessions, from pencil grid to finished dusk.",
+    hand: "eight sessions, grid to dusk",
   },
   {
     slug: "red-boat",
@@ -85,6 +88,7 @@ export const works: Work[] = [
     h: 720,
     alt: "A narrow forest creek glowing gold with morning haze between grassy banks and hanging vines.",
     note: "Nine days on the easel.",
+    hand: "nine days on the easel",
   },
   {
     slug: "sunset-crossing",
@@ -113,6 +117,7 @@ export const works: Work[] = [
     medium: "Oil on canvas",
     size: "61 × 91 cm",
     category: "Still life",
+    hand: "a commission, 61 × 91",
     src: "/works/villa-di-luna.webp",
     w: 720,
     h: 960,
@@ -125,6 +130,7 @@ export const works: Work[] = [
     title: "Oranges",
     medium: "Pastels and acrylic",
     category: "Still life",
+    hand: "pastel over acrylic",
     src: "/works/oranges.webp",
     w: 1440,
     h: 1920,
@@ -173,11 +179,23 @@ export const works: Work[] = [
     h: 720,
     alt: "Charcoal portrait of a bearded man in a suit and polka-dot tie.",
     note: "Two days from first line to final highlight.",
+    hand: "drawn in two days",
     commissioned: true,
   },
 ];
 
-export const heroSlugs = ["red-boat", "fishermens-hour", "fishermens-hour-ii", "sunset-crossing"];
+export const heroSlides = [
+  { slug: "red-boat" },
+  { slug: "fishermens-hour" },
+  { slug: "golden-reflections" },
+  { slug: "fishermens-hour-ii" },
+];
+
+export const rooms: { category: Category; numeral: string; title: string; text: string }[] = [
+  { category: "Landscapes", numeral: "I", title: "The River", text: "Creeks walled in by forest, canoes poled through haze, and the hour the water turns gold." },
+  { category: "Still life", numeral: "II", title: "The Table", text: "Fruit, flowers and a bottle of wine, painted large and close in oil, pastel and acrylic." },
+  { category: "Portraits", numeral: "III", title: "Faces", text: "Likenesses in charcoal and oil. Both of these were commissions." },
+];
 
 export const processSteps = {
   work: "The Fishermen's Hour",

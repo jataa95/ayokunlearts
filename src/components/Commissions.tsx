@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { commissionTypes, steps } from "@/content/site";
 
+const tilt = [-2.2, 1.6, -1.2, 2.4];
+
 export function Commissions() {
   return (
     <section id="commissions" className="section commissions">
@@ -18,14 +20,15 @@ export function Commissions() {
           </p>
         </div>
 
-        <ul className="types">
+        <ul className="pins">
           {commissionTypes.map((t, i) => (
-            <li key={t.title} className="type" data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
-              <div className="type__img">
-                <Image src={t.img} alt="" fill sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 23vw" />
+            <li key={t.title} className="pin" data-reveal style={{ ["--tilt" as string]: `${tilt[i]}deg`, transitionDelay: `${i * 80}ms` }}>
+              <span className="pin__tape" aria-hidden />
+              <div className="pin__img">
+                <Image src={t.img} alt="" fill sizes="(max-width: 700px) 80vw, (max-width: 1100px) 44vw, 22vw" />
               </div>
               <h3>{t.title}</h3>
-              <p className="muted small">{t.text}</p>
+              <p className="small">{t.text}</p>
             </li>
           ))}
         </ul>
@@ -39,6 +42,13 @@ export function Commissions() {
             </li>
           ))}
         </ol>
+
+        <div className="commissions__cta" data-reveal>
+          <p className="hand">ready when you are</p>
+          <a href="#contact" className="btn btn--ink">
+            Start a commission <span aria-hidden>→</span>
+          </a>
+        </div>
       </div>
     </section>
   );

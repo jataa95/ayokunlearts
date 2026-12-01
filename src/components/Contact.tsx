@@ -57,7 +57,7 @@ export function Contact() {
   const via = site.email ? "email" : site.whatsapp ? "WhatsApp" : "Instagram";
 
   return (
-    <section id="contact" className="section contact">
+    <section id="contact" className="section contact" data-theme="dark">
       <div className="wrap contact__grid">
         <div className="contact__intro" data-reveal>
           <p className="eyebrow eyebrow--light">Enquire</p>

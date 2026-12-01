@@ -1,33 +1,41 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Mediums } from "@/components/Mediums";
-import { Works } from "@/components/Works";
+import { Statement } from "@/components/Statement";
+import { Gallery } from "@/components/Gallery";
+import { Catalogue } from "@/components/Catalogue";
 import { Process } from "@/components/Process";
-import { Reel } from "@/components/Reel";
+import { UpClose } from "@/components/UpClose";
 import { About } from "@/components/About";
 import { Commissions } from "@/components/Commissions";
 import { Faq } from "@/components/Faq";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { Lightbox } from "@/components/Lightbox";
+import { Cursor } from "@/components/Cursor";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export default function Home() {
   return (
     <>
+      <SmoothScroll />
       <Header />
       <main id="top">
         <Hero />
-        <Mediums />
-        <Works />
+        <Statement />
+        <Gallery />
+        <Catalogue />
         <Process />
-        <Reel />
+        <UpClose />
         <About />
         <Commissions />
         <Faq />
         <Contact />
       </main>
       <Footer />
+      <Lightbox />
       <Reveal />
+      <Cursor />
     </>
   );
 }
